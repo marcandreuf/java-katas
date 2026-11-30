@@ -319,24 +319,4 @@ Review points on the notes above. Each one is something to check or redo, not an
   holds afterwards. That answer changes once step 4 is in.
 - [x] **A, steps 4 and 5:** not done yet. The note on step 3 describes the problem; the bullet
   needs the fix too: what you had to remember to write, and where it goes.
-- [ ] **B, step 2:** "static validation blocks" is the wrong name. What `Shipment` has is a
-  **compact constructor**. Then check whether any validation in it can catch city and postcode
-  swapped, when both are valid `String`s. Answer the doc's question: what would have to exist for
-  a test to catch the swap?
-- [ ] **B, step 4, splitting the record:** "the fix is to create more record types". Check it
-  against `AddressShipment(String street, String city, String postcode)`: can you still swap city
-  and postcode? Decide whether splitting *fixes* steps 1 and 2 or only makes them smaller.
-- [ ] **B, step 4, the other two fixes:** not judged yet. How many lines is the hand-written
-  builder, compared with the one-line record? How many `withX` methods for seven components?
-- [ ] **C, step 1:** the extra constructor keeps `new OrderShipment(...)` compiling. Write a record
-  pattern that takes `OrderShipment` apart, add a component, and check whether the constructor
-  saves the pattern too.
-- [ ] **C, step 2:** the note says "consider a class". The doc asks what goes wrong first: two
-  references to one `PLACED` shipment, `shipped()` called through one. What does the other say?
-- [ ] **C, step 3:** "will be not equal" is the fact. The question is whether a `Set` of open
-  orders *should* treat the paid order as a different order.
-- [ ] **C, steps 4 and 5:** step 5 is not done. Add a field and a setter to the pre-record
-  `Order` (`git show dd55a8a^:src/main/java/org/mandfer/practices/concurrency/Order.java`) and
-  note what broke. Then write one sentence per route on its cost.
-- [ ] **Prompts with no notes yet:** `name()` vs `getName()` in a JavaBeans framework, and a
-  record as a JPA `@Entity`. No experiment covers them; they need trying or reading first.
+
