@@ -14,11 +14,16 @@ public class OrderProcessor implements Runnable {
     }
 
     public void run() {
+        System.out.println("Order processor "+Thread.currentThread().getName()+" started.");
         try {
             while(true){
-                //System.out.println("Order processor takes from queue");
+                System.out.println("Order processor "+Thread.currentThread().getName()+" takes from queue");
                 Order o = queue.take();
-                if(o == STOP_PILL) return;
+                if(o == STOP_PILL){
+                    System.out.println("Order processor "+Thread.currentThread().getName()+" STOP PILL.");
+                    return;
+                }
+                System.out.println("Order processor "+Thread.currentThread().getName()+" processing order "+o.code());
                 handler.accept(o);
             }
         } catch (InterruptedException e) {
