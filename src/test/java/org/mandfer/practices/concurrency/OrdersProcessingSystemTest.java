@@ -20,9 +20,7 @@ public class OrdersProcessingSystemTest {
         int K = 10;
 
         ConcurrentHashMap<Order, Integer> concurrenceMapCounter = new ConcurrentHashMap<>();
-        Consumer<Order> orderHandlerCount = order -> {
-            concurrenceMapCounter.merge(order, 1, Integer::sum);
-        };
+        Consumer<Order> orderHandlerCount = order -> concurrenceMapCounter.merge(order, 1, Integer::sum);
 
         OrdersProcessingSystem ordersProcessingSystem = new OrdersProcessingSystem(N, K, orderHandlerCount);
 

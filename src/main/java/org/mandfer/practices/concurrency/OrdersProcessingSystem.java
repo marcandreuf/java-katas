@@ -23,13 +23,21 @@ public class OrdersProcessingSystem {
         this.orderHandler = orderHandler;
     }
     
-//    static void main(String[] args){
-//        OrdersProcessingSystem ordersProcessingSystem = new OrdersProcessingSystem();
-//        ordersProcessingSystem.start();
-//    }
+    static void main(String[] args){
+        ConcurrentHashMap<Order, Integer> concurrenceMapCounter = new ConcurrentHashMap<>();
+        Consumer<Order> orderHandlerCount = order -> concurrenceMapCounter.merge(order, 1, Integer::sum);
+        OrdersProcessingSystem ordersProcessingSystem = new OrdersProcessingSystem(
+                1000, 10, orderHandlerCount);
+        try {
+            ordersProcessingSystem.start();
+        } catch (InterruptedException e) {
+            System.out.println("The system got interrupted.");
+            throw new RuntimeException(e);
+        }
+    }
     
 
-    public void start() {
+    public void start() throws InterruptedException {
         //Create queue
         BlockingQueue<Order> queue = new LinkedBlockingQueue<>(numOrders+numConsumers);
 
@@ -45,12 +53,8 @@ public class OrdersProcessingSystem {
         OrdersGeneratorSimulator queueProducer = new OrdersGeneratorSimulator(queue, numOrders);
         Thread pThread = Thread.ofVirtual().name("producer").start(queueProducer);
         System.out.println("Producer started ...");
-        try {
-            pThread.join();
-            System.out.println("Producer stopped.");
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        pThread.join();
+        System.out.println("Producer stopped.");
 
         //Put stopping pills to the queue to stop the consumers
         for(int i=0;i<numConsumers;i++){
@@ -59,13 +63,9 @@ public class OrdersProcessingSystem {
         }
 
         // Wait for every consumer to finish.
-        try {
-            for(Thread cThread: consumers){
-                cThread.join();
-                System.out.println("Consumer: "+cThread.getName()+" finished.");
-            }
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+        for(Thread cThread: consumers){
+            cThread.join();
+            System.out.println("Consumer: "+cThread.getName()+" finished.");
         }
     }
 }
