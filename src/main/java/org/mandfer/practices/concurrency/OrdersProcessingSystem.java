@@ -21,17 +21,19 @@ public class OrdersProcessingSystem {
         this.orderHandler = orderHandler;
     }
     
-    static void main(String[] args){
-        ConcurrentHashMap<Order, Integer> concurrenceMapCounter = new ConcurrentHashMap<>();
-        Consumer<Order> orderHandlerCount = order -> concurrenceMapCounter.merge(order, 1, Integer::sum);
+    static void main(String[] args) throws InterruptedException{
+        Consumer<Order> orderPrintHandler = order -> {
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new RuntimeException(e.getCause());
+            }
+            System.out.println(order.code());
+        };
         OrdersProcessingSystem ordersProcessingSystem = new OrdersProcessingSystem(
-                1000, 10, orderHandlerCount);
-        try {
-            ordersProcessingSystem.start_with_list_of_consumers();
-        } catch (InterruptedException e) {
-            System.out.println("The system got interrupted.");
-            throw new RuntimeException(e);
-        }
+                100, 10, orderPrintHandler);
+        ordersProcessingSystem.start_with_executor();
     }
 
     public void start_with_executor() throws InterruptedException{
