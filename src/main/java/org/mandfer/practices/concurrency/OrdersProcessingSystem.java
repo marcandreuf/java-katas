@@ -27,7 +27,8 @@ public class OrdersProcessingSystem {
                 Thread.sleep(10);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                throw new RuntimeException(e.getCause());
+                //throw new RuntimeException(e);
+                return;
             }
             System.out.println(order.code());
         };
