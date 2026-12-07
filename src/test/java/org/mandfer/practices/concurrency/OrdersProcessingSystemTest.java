@@ -25,7 +25,7 @@ public class OrdersProcessingSystemTest {
     void setUp(){
         concurrenceMapCounter = new ConcurrentHashMap<>();
         Consumer<Order>  orderHandlerCount = order -> concurrenceMapCounter.merge(order, 1, Integer::sum);
-        ordersProcessingSystem = new OrdersProcessingSystem(N, K, orderHandlerCount);
+        ordersProcessingSystem = new OrdersProcessingSystem(N, K, orderHandlerCount, N+K);
     }
 
     @RepeatedTest(50)

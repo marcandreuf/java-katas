@@ -714,14 +714,27 @@ worse or riskier, in your own words.
 - _(fill this in)_
 - _(fill this in)_
 
-Prompts: what does an unbounded number of concurrent calls do to the service on the other end?
-Where does backpressure live once the pool is not providing it by accident? (The pool of 3 was
+Prompts: 
+
+- What does an unbounded number of concurrent calls do to the service on the other end?
+    The Fixed thread pool was limiting the concurrent calls to other services and with virtual threads we
+    need to manage the rates at what the threads can impact other servcies like the DB.
+
+- Where does backpressure live once the pool is not providing it by accident? (The pool of 3 was
 also a limit of three simultaneous calls; `newVirtualThreadPerTaskExecutor` has no limit at all.)
-Your `LinkedBlockingQueue` in exercise 3: is it bounded, and what happens to memory if the
+    The backpressure used to come from the thread pool size, but now we need to add / implement the 
+    backpressure with a bounded queue a semaphore or a connection pool for DBs. If we forget to add
+    a backpressure mechanism nothing will warn us until we see the other services overloaded.
+
+- Your `LinkedBlockingQueue` in exercise 3: is it bounded, and what happens to memory if the
 producer is faster than the consumers? What happens to a `ThreadLocal` when there are a million
-threads? And when the advice you learned
-("avoid `synchronized` with virtual threads") stops being true two releases later, how would you
-have found out?
+threads? And when the advice you learned ("avoid `synchronized` with virtual threads") stops being 
+true two releases later, how would you have found out?
+    The producer virtual threads will wait until there is space in the queue, so the memory won't
+    get out of control when the producers are faster than the consumers. In older JDK versions where
+    the carried thread gets pinned in synchronized methods I would have learned that by seeing the 
+    system hang with all carrier threads being blocked. 
+    
 
 ### Exercise 5: review questions
 
