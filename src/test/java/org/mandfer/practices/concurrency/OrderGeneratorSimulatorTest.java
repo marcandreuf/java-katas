@@ -69,7 +69,7 @@ public class OrderGeneratorSimulatorTest {
         long deadline = System.nanoTime() + timeout.toNanos();
         while(t.getState() != expected){
             if (System.nanoTime() > deadline){
-                fail("Thread " + t.getName() + "never reached " + expected + ", last state " + t.getState());
+                fail("Thread " + t.getName() + " never reached " + expected + ", last state " + t.getState());
             }
             Thread.sleep(1);
         }

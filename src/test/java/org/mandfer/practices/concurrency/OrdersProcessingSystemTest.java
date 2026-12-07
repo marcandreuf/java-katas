@@ -46,5 +46,4 @@ public class OrdersProcessingSystemTest {
             assertEquals(1, entry.getValue(), "Oder processed more than once. "+entry.getKey());
         }
     }
-
 }
