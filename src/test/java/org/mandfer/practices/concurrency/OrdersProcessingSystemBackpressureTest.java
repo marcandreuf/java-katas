@@ -1,5 +1,6 @@
 package org.mandfer.practices.concurrency;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -30,7 +31,7 @@ public class OrdersProcessingSystemBackpressureTest {
         return rows.stream().flatMap(row-> IntStream.range(0, 50).mapToObj(i->row));
     }
 
-    @ParameterizedTest(name= "N={0}, K=1}, capacity={2}, [{index}]")
+    @ParameterizedTest(name= "N={0}, K={1}, capacity={2}, [{index}]")
     @MethodSource("backPressureArgs")
     void should_process_all_the_orders_with_backpressure(int n, int k, int capacity){
         concurrenceMapCounter = new ConcurrentHashMap<>();
