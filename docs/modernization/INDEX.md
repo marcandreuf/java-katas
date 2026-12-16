@@ -60,7 +60,8 @@ this track added it. Java 8 is not revision here, it is new ground.
 | JPMS | 261 | [doc 10](10-sequenced-collections-and-httpclient.md), paper; reframed in [doc 27](27-module-imports-and-compact-sources.md) |
 | `VarHandle` | 193 | [doc 30](30-upgrade-hazards.md) |
 | Effectively-final try-with-resources | 213 | [doc 18](18-files-strings-and-charsets.md) |
-| `Flow`, `StackWalker`, Process API | 266, 259, 102 | read only |
+| `Flow` (Reactive Streams), with Project Reactor | 266 | **[doc 35](35-reactive-streams-and-reactor.md)** |
+| `StackWalker`, Process API | 259, 102 | read only |
 
 ## Java 10 (2018)
 
@@ -275,6 +276,7 @@ this track added it. Java 8 is not revision here, it is new ground.
 | 21 | [32 — Crypto: key derivation, post-quantum, PEM](32-crypto.md) | 21–26 |
 | 22 | [33 — The preview shelf, and what withdrawal looks like](33-preview-shelf.md) | 25, 26 |
 | 23 | [34 — Measuring it properly](34-measuring-it-properly.md) | — |
+| 24 | [35 — Reactive Streams, `Flow`, and Project Reactor](35-reactive-streams-and-reactor.md) | 9, plus a library |
 
 ### What needs which JDK
 
@@ -307,5 +309,5 @@ defaults rather than anything you write. Where they continue a story already in 
 ## What this index is not
 
 It is not a feature checklist to tick off. The original track's rule holds and matters more here
-than anywhere: **every document ends with "what got worse", and you fill it in.** Twenty-three
+than anywhere: **every document ends with "what got worse", and you fill it in.** Twenty-four
 stages of features you can name is worth less than four you can argue about.
