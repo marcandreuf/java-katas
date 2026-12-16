@@ -216,18 +216,40 @@ Two things to do before you change it:
 - _(fill this in)_
 - _(fill this in)_
 
-Prompts: at what nesting depth does a record pattern stop being readable? 
+Prompts: at what nesting depth does a record pattern stop being readable? What does a long pattern
+switch do to a diff when one variant changes? A record pattern names every component in order:
+what happens to every `case` that takes `Failed` apart when someone adds a third component to it,
+and how does that compare with the accessor version? Guards move logic into `case` labels: when is
+a `when` clause clearer than an `if` inside the case body, and when is it hiding a decision?
 
-- What does a long pattern switch do to a diff when one variant changes?
-    1 or 2 levels max for readability.
+### My notes so far
 
-- A record pattern names every component in order: what happens to every `case` that takes `Failed` apart when 
-someone adds a third component to it, and how does that compare with the accessor version?
-    Adding a variant to the record allowed types can have wider effect on all many files. At the same time we get more
-    information about potential issues before compile time as the IDEs can help us analyze the exhaustiveness of a
-    switch statement or expression.
+Word for word, each under the prompt it was written under. Raw material for the bullets above, not
+the bullets themselves.
 
-  - Guards move logic into `case` labels: when is a `when` clause clearer than an `if` inside the case body, 
-  and when is it hiding a decision?
-    We should use when clause for routing outcomes. So different case clauses generate different flows or results. 
-    
+- **Under "What does a long pattern switch do to a diff when one variant changes?":** "1 or 2
+  levels max for readability."
+- **Under "A record pattern names every component in order...":** "Adding a variant to the record
+  allowed types can have wider effect on all many files. At the same time we get more information
+  about potential issues before compile time as the IDEs can help us analyze the exhaustiveness of
+  a switch statement or expression."
+- **Under "Guards move logic into `case` labels...":** "We should use when clause for routing
+  outcomes. So different case clauses generate different flows or results."
+- **Moved from a comment in `concurrency/OrderTest.java`, in `recordPatterVsAccessors()`:** "A Pattern matching with nothing to choose between
+  is just a longer way to get the value of the object."
+
+### What I need to correct or finish before writing the bullets
+
+Review points on the notes above. Each one is something to check or redo, not an answer.
+
+- [ ] **"1 or 2 levels max"** answers the nesting-depth prompt, not the diff prompt it sits under.
+  The diff prompt has no note yet: change one variant in a long pattern switch and look at the
+  diff.
+- [ ] **The `Failed` prompt asks about a new *component*, the note answers a new *variant*.** Those
+  are different changes. Add a third component to `Failed` and count which `case` lines break,
+  then do the same with the accessor version.
+- [ ] **Guards:** the note says when `when` is clearer. The prompt's second half, when is it
+  *hiding* a decision, has no note yet. `ToolCallResult.route()`'s `when n > 3` is a candidate to
+  look at.
+- [ ] **The `OrderTest` note** is a "what got worse" line already. Decide whether it becomes a
+  bullet.

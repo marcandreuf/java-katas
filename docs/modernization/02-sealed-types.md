@@ -170,3 +170,46 @@ type and its subtypes have to share a module, or a package if there is no module
 a library's ability to extend your type, and when is that a feature? Once a library ships a sealed
 type, is adding a variant a compatible change for the people who `switch` over it, and what does
 your answer to the `MatchException` question above say about that?
+
+### My notes so far
+
+Moved word for word from comments in the code, which no longer hold them. Raw material for the
+bullets above, not the bullets themselves.
+
+- `sealedtypes/ToolCallResult.java`, a javadoc headed "What got worse": "Rule of thumb: seal
+  when the hierarchy is something your module controls and the variants rarely change, such as
+  protocol messages, AST nodes, or state machines like your DoorState. Don't seal when the
+  hierarchy is meant to be extended by code you don't own."
+- `sealedtypes/ToolCallResult.java`, above the commented-out `case null, default` in `route()`: "Activating
+  this case switches off the exhaustiveness check of the compiler."
+- `sealedtypes/CounterExampleTest.java`, on `DoorState`: "Door status variants carry extra data as the angle
+  degrees of the door."
+- `sealedtypes/CounterExampleTest.java`, on `EDoorState`: "Use simple enums when the variants do not have extra
+  data."
+- `sealedtypes/CounterExampleTest.java`, on `AngledEDoorState`: "Enums can also carry data, passed in through a
+  constructor. The difference from sealed types is that each enum constant is a single, fixed
+  instance: its data is set once and every constant has the same fields. A sealed type fixes the
+  set of subtypes instead, but you can create any number of instances of them, each with its own
+  data (for example a new Open state with an angle of 45), and each subtype can define different
+  fields."
+
+### What I need to correct or finish before writing the bullets
+
+Review points on the notes above. Each one is something to check or redo, not an answer.
+
+- [ ] **Prompt 1 (modules and packages):** only partly covered by the rule of thumb. Try it: move
+  one permitted record into another package, with no `module-info.java`, and record what `javac`
+  says.
+- [ ] **Prompt 2 (extension):** the rule of thumb says when *not* to seal. The prompt also asks
+  when blocking extension is a *feature*. No note yet.
+- [ ] **Prompt 3 (adding a variant after shipping):** no note yet. Your TODO 4 experiment showed
+  what happens at compile time; the prompt asks about callers compiled against the old version.
+- [ ] **The `case null, default` note's wording:** check whether `default` switches the exhaustiveness
+  check off, or satisfies it. What does the compiler say when you add a variant with the `default`
+  in place?
+- [ ] **The rule of thumb's example:** "state machines like your DoorState". `CounterExampleTest`
+  says enums fit when the variants carry no data. Does every state machine fit the rule, or only
+  one whose states carry data? And "your DoorState" reads as someone else's words: make it yours.
+- [ ] **Leftovers from the exercise:** `Cancelled` is still in `ToolCallResult` (TODO 4 said to
+  delete it), and `Ok` is now a mutable class from a later experiment. Decide whether either
+  belongs in a bullet, then whether to keep them.

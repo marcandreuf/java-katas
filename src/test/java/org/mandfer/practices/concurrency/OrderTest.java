@@ -31,9 +31,6 @@ public class OrderTest {
 
         String a = order.name() + " : " +order.code();
 
-        /*
-        * A Pattern matching with nothing to choose between is just a longer way to get the value of the object.
-        * */
         String b = switch(order){
             case Order(var n, var c) -> n+" : "+c;
         };

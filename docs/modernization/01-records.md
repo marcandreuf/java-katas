@@ -319,4 +319,21 @@ Review points on the notes above. Each one is something to check or redo, not an
   holds afterwards. That answer changes once step 4 is in.
 - [x] **A, steps 4 and 5:** not done yet. The note on step 3 describes the problem; the bullet
   needs the fix too: what you had to remember to write, and where it goes.
-
+- [ ] **A, test `RecordLimitsTest.java:73-74`:** it asserts an NPE for
+  `new UnmodifiableBasket(List.of("a", null, "b"))`, but `List.of` throws before the constructor
+  runs, so it would pass with no copy at all. Build the list some other way that accepts `null`.
+- [ ] **B, step 2:** "static validation blocks" is really a compact constructor. And could any
+  validation catch a city and postcode swapped, when both are `String`s?
+- [ ] **B, step 4:** does splitting out an address record fix the swap, or only make it smaller?
+  The step also asks for the builder's line count and how many `withX` methods seven components
+  need. Neither number is in the note.
+- [ ] **C, step 1:** extra constructors keep `new Order(...)` compiling. What happens to a record
+  pattern `case Order(var name, var code)`?
+- [ ] **C, step 2:** the note says "consider a class". The step asks what happens to another
+  reference to the order after `withStatus` returns a new one.
+- [ ] **C, step 3:** the note answers "are they equal". The step asks whether that's what a
+  `Set<Order>` of open orders should do.
+- [ ] **C, step 5:** compare with the 2014 class. It's in history:
+  `git show dd55a8a^:src/main/java/org/mandfer/practices/concurrency/Order.java`.
+- [ ] **Prompts with no notes yet:** the JavaBeans `getName()` accessor in frameworks, and JPA
+  `@Entity` on a record.

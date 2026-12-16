@@ -188,15 +188,34 @@ browser, it costs a click per variable.
 - _(fill this in)_
 - _(fill this in)_
 
-Prompts: 
+Prompts: what does `var` do to a review in a browser with no type hints? Where did it change the
+static type from an interface to a class, and does anything in that method now depend on the
+class? [Doc 27](27-module-imports-and-compact-sources.md) asks you to make the same kind of call
+about module imports. Write down the rule you used here, so you can check whether you apply it
+consistently there.
 
-- What does `var` do to a review in a browser with no type hints?
-  The Code review can be more difficult to read or catch potential bugs.
+### My notes so far
 
-- Where did it change the static type from an interface to a class, and does anything in that method now depend on the
-class? [Doc 27](27-module-imports-and-compact-sources.md) asks you to make the same kind of call about module imports. 
-  I like to use types on both sides when using collections to make the code
-  more explicit. 
+Word for word, each under the prompt it was written under. Raw material for the bullets above, not
+the bullets themselves.
 
-- Write down the rule you used here, so you can check whether you apply it consistently there.
-  Only use var when the type is obvious in the same line of code. 
+- **Review with no type hints:** "The Code review can be more difficult to read or catch potential
+  bugs."
+- **Interface to class:** "I like to use types on both sides when using collections to make the
+  code more explicit."
+- **The rule:** "Only use var when the type is obvious in the same line of code."
+
+### What I need to correct or finish before writing the bullets
+
+Review points on the notes above. Each one is something to check or redo, not an answer.
+
+- [ ] **Review note:** "more difficult" is the general claim. Find one `var` from your two
+  commits (`96a2166`, `bad19ec`) where a reviewer on GitHub couldn't tell the type, and name the
+  bug it could hide.
+- [ ] **Interface to class:** the note gives your preference, not the answer. `var list = new
+  ArrayList<String>()` makes the static type `ArrayList`, not `List`. Check your `var` sites: did
+  any change from interface to class, and does the method now call anything only the class has?
+- [ ] **The rule vs the collections preference:** does "types on both sides" for collections
+  agree with "use var when the type is obvious in the same line"? `var items = new
+  ArrayList<String>()` passes the rule. Make the two consistent, or say why collections are the
+  exception.

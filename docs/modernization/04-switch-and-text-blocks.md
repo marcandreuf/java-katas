@@ -216,5 +216,24 @@ have an `if`/`else`? The 1996 fall-through was occasionally intended (two labels
 the arrow form gives you `case A, B ->` for that, so is there anything the old form could do that
 the new one can't?
 
-The old switch could be more expressive when we need to fall through and when we need to fall through for different 
-values to cover a wider scope of cases. For example we want to cover case 1,2 and 3 to be processed. 
+### My notes so far
+
+Word for word. Raw material for the bullets above, not the bullets themselves.
+
+- "The old switch could be more expressive when we need to fall through and when we need to fall
+  through for different values to cover a wider scope of cases. For example we want to cover case
+  1,2 and 3 to be processed."
+
+### What I need to correct or finish before writing the bullets
+
+Review points on the note above. Each one is something to check or redo, not an answer.
+
+- [ ] **The example doesn't answer the prompt.** "Cover case 1, 2 and 3" is `case 1, 2, 3 ->` in
+  the arrow form, which the prompt already mentions. Find a case the arrow form really can't
+  express, or conclude there isn't one. Hint: fall-through where case 1 does *extra* work and
+  then continues into case 2's code.
+- [ ] **`mousemaze/Direction.java:48-49`:** `opposite1996()` has `case LEFT` commented out and a
+  `default` standing in for it. What does the arrow form with no `default` do when someone adds a
+  fifth `Direction`, and what does this method do?
+- [ ] **No notes yet** on `formatted()` vs concatenation, on `git blame` and re-indent diffs with
+  text blocks, or on the size at which a `yield` block should become an `if`/`else`.
