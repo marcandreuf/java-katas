@@ -9,6 +9,9 @@ and a recursion whose depth is the size of the input.
 
 Every one of those is a contract failure. **Most of them are in this repo right now.**
 
+**Short on time?** [`../essentials-path.md`](../essentials-path.md) marks what in each stage is
+essential now and what can be parked.
+
 ## How this track differs from the modernization one
 
 [The modernization track](../modernization/INDEX.md) rewrites old code into current idiom. This one

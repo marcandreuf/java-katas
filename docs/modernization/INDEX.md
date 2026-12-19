@@ -9,6 +9,9 @@ landed, pointing at the document that teaches it.
 written after `11`, not because it comes last. Nothing was renumbered, because the `@Disabled`
 reasons in `src/test` name document filenames and renaming them silently breaks that link.
 
+**Short on time?** [`../essentials-path.md`](../essentials-path.md) marks what in each stage is
+essential now and what can be parked, and gives a suggested order across both orderings.
+
 **No test, no rewrite.** Fifteen of the stages below land on code that has never had a test. Each
 says so at the top; [`../testing-first.md`](../testing-first.md) is the procedure and the coverage
 map.
