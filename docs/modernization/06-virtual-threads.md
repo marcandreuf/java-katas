@@ -722,14 +722,20 @@ Prompts:
 
 - Where does backpressure live once the pool is not providing it by accident? (The pool of 3 was
 also a limit of three simultaneous calls; `newVirtualThreadPerTaskExecutor` has no limit at all.)
+
     The backpressure used to come from the thread pool size, but now we need to add / implement the 
     backpressure with a bounded queue a semaphore or a connection pool for DBs. If we forget to add
     a backpressure mechanism nothing will warn us until we see the other services overloaded.
+    When JDK 24 (JEP 491) stopped pinning on synchronized, nothing would have told me. No errors 
+    no warnings would have indicated that the threads are not pinned. I would have needed to read the
+    release notes, run one-carrier test or use the Java Flight Recorder pinning events to detect
+    the non pinning behavior. The lesson is to re-check these things in each JDK upgrade. 
 
 - Your `LinkedBlockingQueue` in exercise 3: is it bounded, and what happens to memory if the
 producer is faster than the consumers? What happens to a `ThreadLocal` when there are a million
 threads? And when the advice you learned ("avoid `synchronized` with virtual threads") stops being 
 true two releases later, how would you have found out?
+
     The producer virtual threads will wait until there is space in the queue, so the memory won't
     get out of control when the producers are faster than the consumers. In older JDK versions where
     the carried thread gets pinned in synchronized methods I would have learned that by seeing the 
@@ -743,11 +749,28 @@ Any you got wrong, reread that section.
 
 1. Thirty tasks, each `Thread.sleep(100)`, on 10 cores. How long with `newFixedThreadPool(5)`, and
    how long with `newVirtualThreadPerTaskExecutor()`? (T1, T2)
+    For Fixed pool of n the formula is (tasks / n) * task time. So Time 1 is 600ms. Time 2 is 100ms 
+    because all the tasks sleep at the same time, there is no pool size as all virtual threads
+    start and wait at the same time.
+
 2. Same thirty tasks, but each one spins the CPU for 100 ms. How long with virtual threads, and
    why didn't they help? (T1, T2)
+   With a thread pool the time is the same, 600ms. We have 30 tasks on a pool of 5 threads then we have 
+   6 rounds of 5 tasks at a time when each round costs 100ms. With virtual thread the time is 300ms, 
+   because the virtual threads only improve execution time on blocking actions, the processing 
+   execution time is the same. So for 30 tasks with 10 cores we have 3 rounds of 10 tasks at the 
+   same time when each round costs 100ms. The 300ms from 600ms to 300ms is not because of the 
+   virtual threads, but because of the not using a fix size pool of 5 threads. 
+
 3. On JDK 26, one carrier, ten virtual threads each sleep 100 ms inside `synchronized` on **one
    shared** object. It takes about 1000 ms. Is that pinning? How would you prove it either way?
    (T3)
+   It is not pinning. The sleep time is a blocking call so the virtual threads do get
+   unmounted, but one thread at a time holds the lock while unmounted. The other v. threads get 
+   unmounted but not for the sleep, they get unmounted waiting for the lock. Each v. thread runs, 
+   get the lock and wait for a lock. I would need to use the Java Flight Recoder pinning events
+   tool to prove it.
+
 4. Name one thing that still pins a virtual thread on JDK 26. (T3)
 5. What does `Thread.ofVirtual().name("x")` return, and where does the name `"x"` first become
    visible? (T5)

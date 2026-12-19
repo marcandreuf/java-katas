@@ -85,6 +85,7 @@ public class OrdersProcessingSystem {
                         } catch (InterruptedException ex) {
                             // This is to inform the close that the thread if interrupted.
                             Thread.currentThread().interrupt();
+                            throw ex;
                         }
                     }
                 }else{
