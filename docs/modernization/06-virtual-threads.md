@@ -819,10 +819,11 @@ Any you got wrong, reread that section.
 
 8. What's the difference between `Thread.interrupted()` and `isInterrupted()`, and which one do
    you call at the end of a test, and why? (T6)
-   Thread.interrupted() reads the flag of the thread object that we call it on and clears it (resets 
-   it to false). The isInterrupted() method only reads the current thread's flag. 
-   At the end of a test call Thread.interrupted() to clear the flag for other tests running in the same thread.
-   If the flag leaks, the next test's first blocking call (sleep, take, get) will throw an 
+   Thread.interrupted() is a static method, this method reads (returns) the flag of the current
+   thread and clears it (resets it to false). 
+   The isInterrupted() method only reads the thread's flag of the thread object that we call it on. 
+   At the end of a test call Thread.interrupted() to clear the flag for other tests running in 
+   the same thread. If the flag leaks, the next test's first blocking call (sleep, take, get) will throw an 
    InterruptedException. 
 
 9. A `main` starts a virtual thread and returns straight away. What happens to the thread? What
