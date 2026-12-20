@@ -269,9 +269,25 @@ jfr print --events jdk.VirtualThreadPinned pin.jfr
 For the experiment above it records **zero** `jdk.VirtualThreadPinned` events, for either row.
 Zero events and 3016 ms together prove it: the slowness is the lock, not pinning.
 
-**What still pins on JDK 26** is a virtual thread blocking while a **native frame** is on its
-stack, that is, Java code called back *from* C. Calling C's `qsort` through the foreign function
-API with a Java comparator that sleeps (one carrier, ten tasks):
+**What still pins on JDK 26** is blocking while a **native (C) frame** is on the stack. That
+happens when Java calls into C, and C then calls back into Java code that blocks. Example: Java
+calls C's `qsort` through the foreign function API (a *downcall*), `qsort` calls a Java comparator
+for each comparison (an *upcall*), and that comparator sleeps. At the moment of the sleep the
+virtual thread's stack looks like this (newest frame on top):
+
+```text
+Thread.sleep              ← Java: wants to block, so it tries to unmount
+yourComparator.compare    ← Java  (upcall: C called this)
+qsort                     ← C     ← the native frame
+downcall stub
+yourCode.sortWithQsort    ← Java  (downcall: this called C)
+virtual thread run()
+```
+
+To unmount, the JVM copies the thread's frames off the carrier and back later, possibly onto
+another carrier. It knows the layout of Java frames, but not of the C frame, which may hold raw
+pointers into the stack itself. So the stack can't move, the thread can't unmount, and the
+carrier stays blocked for the whole sleep. Running that comparator in ten tasks on one carrier:
 
 ```text
 10 virtual threads, each sleeping 100 ms inside a qsort callback: 1043 ms
