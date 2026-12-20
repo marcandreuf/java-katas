@@ -788,18 +788,57 @@ Any you got wrong, reread that section.
    tool to prove it.
 
 4. Name one thing that still pins a virtual thread on JDK 26. (T3)
+   One thing that still pins the virtual thread is blocking call when a native C frame
+   is in the virtual thread memory stack. Other pinning code is a blocking static class initializer.
+   The native call pinning happens when Java calls C and then C calls back to Java code and the Java 
+   code blocks. The pinning happens because Java can not unmount the C frame from the carrier or the 
+   memory addresses would be lost. 
+
 5. What does `Thread.ofVirtual().name("x")` return, and where does the name `"x"` first become
    visible? (T5)
+    The Thread.ofVirtual().name("x") returns a thread builder with the name set to x. So when a thread
+   is created the thread will have the name x. The name is available as soon as the thread is created 
+   with .unstarted(...) or .start(...). From outside the thread we can call getName on the thread 
+   object and from inside the thread we can use the Thread.currentThread().getName(). 
+
 6. You want every virtual thread an executor creates to be named `worker-0`, `worker-1`, ... Which
    two builder calls and which executor factory do you use? (T5)
+    I need to use the Thread.ofVirtual().name method with the prefix and the start number (or counter).
+   Then call the factory method to get the factory instance. Then I can use the  
+   Executors.newThreadPerTaskExecutor and pass the factory as argument. 
+
 7. `Future.get()` throws `InterruptedException`. What state is the interrupt flag in now, and what
    are your two correct options? (T6)
+   The Future.get can throw an InterruptedException and clears the flag (to false) as it throws. 
+   From then on the exception is the only record that someone asked the thread to stop. 
+   The two options are to propagate the exception or restore the interrupted flag. 
+   We can propagate when we control the method signature. When we can not change the method signature, 
+   for example like in a Runnable.run() implementation method, we need to catch the exception set
+   the interrupt flag to true again and return. The flag to true signals the following execution code
+   that the thread was interrupted and return directly to finish the thread.  
+
 8. What's the difference between `Thread.interrupted()` and `isInterrupted()`, and which one do
    you call at the end of a test, and why? (T6)
+   Thread.interrupted() reads the flag of the thread object that we call it on and clears it (resets 
+   it to false). The isInterrupted() method only reads the current thread's flag. 
+   At the end of a test call Thread.interrupted() to clear the flag for other tests running in the same thread.
+   If the flag leaks, the next test's first blocking call (sleep, take, get) will throw an 
+   InterruptedException. 
+
 9. A `main` starts a virtual thread and returns straight away. What happens to the thread? What
    does `start()` in exercise 3 have to do about it? (T4)
+   As virtual threads are daemon threads when the last non-daemon thread ends the JVM exits and the 
+   virtual threads are abandoned. The virtual thread is lost without error on warnings. 
+   The start method needs to wait for all the virtual threads to finish.
+
 10. Why does a virtual-thread consumer use `LinkedBlockingQueue.take()` and not
     `ConcurrentLinkedQueue.poll()`? (T1, exercise 3)
-11. Why is the poison pill compared with `==` and not `equals`? (exercise 3, decision 2)
+    The take methods waits if the queue is empty. The virtual thread is unmounted. The poll method returns
+    null when the queue is empty, so does not wait and the thread keeps looping and does not unmount. 
 
-**Done when:** you can answer all eleven without looking.
+11. Why is the poison pill compared with `==` and not `equals`? (exercise 3, decision 2)
+   Because the poison pill is a record of type Order. Using equals means that any order with the same
+   values would be equals but we need to compare if it is the pill order that we created to signal the
+   end of processing for the consumers. 
+
+
